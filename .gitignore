@@ -1,0 +1,23 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# macOS & editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# Local runtime state / logs (never commit cookies or jobs)
+*.log
+*.jsonl
+profiles/
+jobs/
+.env
+*.env

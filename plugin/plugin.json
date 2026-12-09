@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "qualixar-browse",
+  "displayName": "Qualixar Browse",
+  "version": "0.1.0",
+  "description": "Five-lane $0 local browser and Google Ultra research orchestrator: HTTP, Lightpanda 1.0, NotebookLM, async Gemini Ultra, and persistent Chrome/Patchright.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run qbrowse doctor and tell me which lanes are ready.",
+    "Fetch these 8 JS-rendered pages in parallel using qbrowse fetch-batch.",
+    "Start an async Gemini Ultra Deep Research job with qbrowse gemini start."
+  ],
+  "author": {
+    "name": "Qualixar",
+    "url": "https://qualixar.com"
+  },
+  "homepage": "https://github.com/qualixar/qualixar-browse",
+  "repository": "https://github.com/qualixar/qualixar-browse",
+  "license": "MIT",
+  "keywords": [
+    "browser",
+    "headless-browser",
+    "lightpanda",
+    "patchright",
+    "gemini",
+    "notebooklm",
+    "deep-research",
+    "web-scraping",
+    "ai-reliability-engineering"
+  ]
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Qualixar Browse logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F19"/>
+      <stop offset="100%" stop-color="#141C2F"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="cobalt" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="none" stroke="#1E293B" stroke-width="3"/>
+  <!-- Outer cobalt browser aperture ring -->
+  <circle cx="122" cy="122" r="72" fill="none" stroke="url(#cobalt)" stroke-width="18" stroke-linecap="round" stroke-dasharray="355 110" transform="rotate(-25 122 122)"/>
+  <!-- Inner amber high-speed orbit -->
+  <circle cx="122" cy="122" r="46" fill="none" stroke="url(#amber)" stroke-width="12" stroke-linecap="round" stroke-dasharray="215 80" transform="rotate(140 122 122)"/>
+  <!-- Five lane nodes around the compass core -->
+  <circle cx="122" cy="96" r="5" fill="#F8FAFC"/>
+  <circle cx="147" cy="114" r="5" fill="#FBBF24"/>
+  <circle cx="97" cy="114" r="5" fill="#60A5FA"/>
+  <circle cx="107" cy="143" r="5" fill="#60A5FA"/>
+  <circle cx="122" cy="122" r="10" fill="url(#amber)"/>
+  <!-- Crisp Q directional routing needle -->
+  <path d="M138 138 L202 202" stroke="url(#amber)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M174 202 L202 202 L202 174" fill="none" stroke="#F8FAFC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

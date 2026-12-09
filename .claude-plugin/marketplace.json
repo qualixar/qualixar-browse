@@ -1,0 +1,31 @@
+{
+  "name": "qualixar-browse",
+  "description": "Qualixar Browse (qbrowse): $0 five-lane headless browser and Google Ultra research orchestrator for AI agents.",
+  "owner": {
+    "name": "Qualixar"
+  },
+  "plugins": [
+    {
+      "name": "qualixar-browse",
+      "source": "./plugins/claude-code",
+      "description": "Five-lane local browser and research orchestrator ($0): HTTP, Lightpanda 1.0 parallel headless JS, NotebookLM headless deep research, async Gemini Ultra background jobs, and persistent Chrome/Patchright with fail-closed safety.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Qualixar"
+      },
+      "homepage": "https://github.com/qualixar/qualixar-browse",
+      "license": "MIT",
+      "keywords": [
+        "browser",
+        "headless-browser",
+        "lightpanda",
+        "patchright",
+        "gemini",
+        "notebooklm",
+        "deep-research",
+        "web-scraping",
+        "ai-reliability-engineering"
+      ]
+    }
+  ]
+}

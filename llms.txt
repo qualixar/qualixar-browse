@@ -1,0 +1,30 @@
+# Qualixar Browse (`qbrowse`)
+
+> Five-lane `$0` local headless browser and Google Ultra research orchestrator for AI agents (Google Antigravity, Claude Code, OpenAI Codex, Cursor, Gemini CLI).
+
+Qualixar Browse routes every web fetch, parallel JavaScript scrape, NotebookLM research job, async Gemini Ultra workflow, and persistent logged-in Chrome read through the fastest capable local lane — with SHA-256 verified runtimes, zero Chrome automation flags, and fail-closed safety on CAPTCHAs and 2FA.
+
+## One-Command Install
+
+- macOS / Linux: `curl -LsSf https://raw.githubusercontent.com/qualixar/qualixar-browse/main/install.sh | sh`
+- Windows (PowerShell): `irm https://raw.githubusercontent.com/qualixar/qualixar-browse/main/install.ps1 | iex`
+- uv: `uv tool install --python 3.12 --force git+https://github.com/qualixar/qualixar-browse.git@v0.1.0 && qbrowse setup && qbrowse connect detected`
+- Claude Code plugin: `claude plugin marketplace add qualixar/qualixar-browse && claude plugin install qualixar-browse@qualixar-browse`
+- Codex plugin: `codex plugin marketplace add qualixar/qualixar-browse && codex plugin add qualixar-browse@qualixar-browse`
+
+## Documentation
+
+- [README](https://github.com/qualixar/qualixar-browse/blob/main/README.md): Overview, quick start, five-lane table, CLI reference, and FAQ
+- [Agent Setup Guide](https://github.com/qualixar/qualixar-browse/blob/main/SETUP.md): Step-by-step installation guide for AI agents and humans
+- [Architecture](https://github.com/qualixar/qualixar-browse/blob/main/docs/architecture.md): Five-lane routing architecture and Architecture Decision Records
+- [Lane Reference](https://github.com/qualixar/qualixar-browse/blob/main/docs/lanes.md): Lanes 0 through 4 details, options, and examples
+- [Async Gemini Ultra](https://github.com/qualixar/qualixar-browse/blob/main/docs/gemini-ultra-async.md): Background worker state machine for Deep Research, Task, Canvas, Image, Video, and Music
+- [Security](https://github.com/qualixar/qualixar-browse/blob/main/docs/security.md): Fail-closed threat model, SHA-256 pinning, and DBSC-safe Chrome launch rules
+- [Troubleshooting](https://github.com/qualixar/qualixar-browse/blob/main/docs/troubleshooting.md): Common errors and recovery commands
+- [Complete LLM Reference](https://github.com/qualixar/qualixar-browse/blob/main/llms-full.txt): Single-file complete technical reference
+
+## Qualixar Ecosystem
+
+- [Antigravity Studio](https://github.com/qualixar/antigravity-studio): Verified AI film, movie, and Shorts studio with Cast Lock and 7 fail-closed gates
+- [SuperLocalMemory](https://github.com/qualixar/superlocalmemory): Local-first governed memory brain for AI agents
+- [brief2mp4](https://github.com/qualixar/brief2mp4): Brief-to-MP4 motion graphics, explainers, and documentaries

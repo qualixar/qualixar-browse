@@ -1,0 +1,69 @@
+# Qualixar Browse (`qbrowse`) — Complete Technical Reference
+
+Repository: https://github.com/qualixar/qualixar-browse
+License: MIT
+Author: Varun Pratap Bhardwaj (Qualixar — AI Reliability Engineering)
+Version: 0.1.0
+
+## Summary
+
+Qualixar Browse (`qbrowse`) is a `$0` local five-lane headless browser and Google Ultra research orchestrator for AI coding agents including Google Antigravity, Claude Code, OpenAI Codex, Cursor, and Gemini CLI. Instead of forcing every web lookup through a slow Chromium instance or breaking authenticated sessions with headless automation flags, `qbrowse` routes each task through the fastest capable local lane and fails closed on CAPTCHAs, 2FA, and login walls.
+
+## Installation
+
+### macOS and Linux
+```bash
+curl -LsSf https://raw.githubusercontent.com/qualixar/qualixar-browse/main/install.sh | sh
+```
+
+### Windows (PowerShell)
+```powershell
+irm https://raw.githubusercontent.com/qualixar/qualixar-browse/main/install.ps1 | iex
+```
+
+### Direct uv install
+```bash
+uv tool install --python 3.12 --force git+https://github.com/qualixar/qualixar-browse.git@v0.1.0
+qbrowse setup
+qbrowse connect detected
+```
+
+### Connect AI Agents
+- `qbrowse connect antigravity` — installs skill into `~/.gemini/config/skills/qualixar-browse` and `~/.agents/skills/qualixar-browse`
+- `qbrowse connect claude` (or `claude plugin marketplace add qualixar/qualixar-browse && claude plugin install qualixar-browse@qualixar-browse`)
+- `qbrowse connect codex` (or `codex plugin marketplace add qualixar/qualixar-browse && codex plugin add qualixar-browse@qualixar-browse`)
+- `qbrowse connect cursor` — installs `~/.cursor/rules/qualixar-browse.mdc`
+- `qbrowse connect gemini-cli` — installs `~/.gemini/skills/qualixar-browse`
+- `qbrowse connect all` — installs across all supported hosts (supports `--dry-run` and `--uninstall`)
+
+## Five-Lane Architecture
+
+1. **Lane 0 — Direct HTTP & API (`lane_http.py`)**
+   - Uses `httpx` (5 MB streaming cap) + `BeautifulSoup`/`lxml`, plus optional `api-anything` CLI passthrough (`qbrowse api <site> <op>`).
+   - Sub-second latency, 0 MB browser RAM. Auto-escalates to Lane 1 when a page requires client-side JavaScript rendering.
+
+2. **Lane 1 — Fast Headless JS (`lane_lightpanda.py`)**
+   - Uses `Lightpanda 1.0` with `LIGHTPANDA_DISABLE_TELEMETRY=true`.
+   - Roughly 55 MB per page; `qbrowse fetch-batch` chunks URLs (20 per chunk) inside one process.
+   - Output formats: `markdown`, `html`, `semantic_tree_text`, `structured_data`.
+
+3. **Lane 2 — Headless NotebookLM Research (`lane_notebooklm.py`)**
+   - Uses `nlm` CLI (`qbrowse research "<topic>" --engine notebooklm --mode fast|deep`).
+   - Runs 40–50 source research in ~4 minutes with zero Chrome tabs.
+
+4. **Lane 3 — Async Gemini Ultra Worker (`lane_gemini.py`)**
+   - `qbrowse gemini start "<prompt>" --mode deep-research|task|chat|canvas|image|video|music`
+   - Spawns a detached background worker (`qbrowse _gemini-worker <job_id>`), opens a dedicated tab (`tab new`, `--idle-timeout 10m`), verifies no sign-in/CAPTCHA challenge, selects the requested mode fail-closed (`tool_not_found` if absent), submits reliably via Quill keystroke wake + Enter, auto-clicks "Start research" in Deep Research mode, extracts structured `.textContent` even when Chrome is occluded, writes `report.md` and `job.json` atomically under `~/.local/share/qualixar-browse/jobs/<job_id>/`, and closes its tab in a `finally` block.
+   - Poll with `qbrowse gemini status <job_id>`, read with `qbrowse gemini pull <job_id> --raw`, list with `qbrowse gemini list`.
+
+5. **Lane 4 — Persistent Isolated Chrome + Patchright (`lane_persistent.py`, `profiles.py`)**
+   - Launches real installed Google Chrome against `~/.local/share/qualixar-browse/profiles/<name>` with an OS file lock (`fcntl.flock`) and a hard guard blocking forbidden flags (`--enable-automation`, `--headless`, `--use-mock-keychain`, `--remote-debugging-pipe`), keeping OS keychain decryption and Google DBSC logins intact.
+   - Commands: `qbrowse profile setup|status`, `qbrowse fetch <url> --lane chrome`, `qbrowse exec -- <agent-browser args>`, and `qbrowse crawl <url> --checkpoint run.jsonl` (resumable, deduplicated, human-paced, fail-closed on challenges).
+
+## Security Guarantees
+
+- SHA-256 fail-closed verification on every downloaded runtime (`setup_runtimes.py`), HTTPS-only redirects, 150 MB cap.
+- Strict `http://` and `https://` URL validation (`validate_http_url`) across all lanes.
+- Strict regex validation on `job_id` preventing path traversal; `load_job()` never creates directories.
+- Zero CAPTCHA/2FA bypasses; pauses cleanly with `challenge.png` and checkpoint flush.
+- Zero telemetry (`LIGHTPANDA_DISABLE_TELEMETRY=true`).

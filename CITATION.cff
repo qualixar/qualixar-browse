@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Qualixar Browse in your research or engineering workflow, please cite it as below."
+type: software
+title: "Qualixar Browse: Five-Lane Headless Browser and Research Orchestrator for AI Agents"
+authors:
+  - family-names: Bhardwaj
+    given-names: Varun Pratap
+repository-code: "https://github.com/qualixar/qualixar-browse"
+url: "https://github.com/qualixar/qualixar-browse"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-10"
+keywords:
+  - ai-agents
+  - headless-browser
+  - browser-orchestration
+  - lightpanda
+  - patchright
+  - ai-reliability-engineering
+  - qualixar

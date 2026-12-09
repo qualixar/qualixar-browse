@@ -1,0 +1,43 @@
+{
+  "name": "qualixar-browse",
+  "version": "0.1.0",
+  "description": "Five-lane local browser and research orchestrator ($0): HTTP, Lightpanda 1.0 parallel headless JS, NotebookLM headless deep research, async Gemini Ultra background jobs, and persistent Chrome/Patchright with fail-closed safety.",
+  "author": {
+    "name": "Qualixar",
+    "url": "https://qualixar.com"
+  },
+  "homepage": "https://github.com/qualixar/qualixar-browse",
+  "repository": "https://github.com/qualixar/qualixar-browse",
+  "license": "MIT",
+  "keywords": [
+    "browser",
+    "headless-browser",
+    "lightpanda",
+    "patchright",
+    "gemini",
+    "notebooklm",
+    "deep-research",
+    "web-scraping",
+    "ai-reliability-engineering"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Qualixar Browse",
+    "shortDescription": "Five-lane $0 browser and Google Ultra research orchestrator",
+    "longDescription": "Qualixar Browse (qbrowse) routes every web fetch, parallel JS batch, NotebookLM deep research run, async Gemini Ultra job, and persistent logged-in Chrome read through the fastest capable lane at $0 with fail-closed safety.",
+    "developerName": "Qualixar",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "websiteURL": "https://github.com/qualixar/qualixar-browse",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg",
+    "defaultPrompt": [
+      "Fetch and summarize these 10 documentation URLs in parallel using qbrowse.",
+      "Start a background Gemini Ultra Deep Research job with qbrowse and keep working while it runs.",
+      "Check all five Qualixar Browse lanes with qbrowse doctor."
+    ]
+  }
+}

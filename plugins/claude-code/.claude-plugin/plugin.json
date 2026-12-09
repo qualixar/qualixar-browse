@@ -1,0 +1,23 @@
+{
+  "name": "qualixar-browse",
+  "version": "0.1.0",
+  "description": "Five-lane local browser and research orchestrator ($0): HTTP, Lightpanda 1.0 parallel headless JS, NotebookLM headless deep research, async Gemini Ultra background jobs, and persistent Chrome/Patchright with fail-closed safety.",
+  "author": {
+    "name": "Qualixar",
+    "url": "https://qualixar.com"
+  },
+  "homepage": "https://github.com/qualixar/qualixar-browse",
+  "repository": "https://github.com/qualixar/qualixar-browse",
+  "license": "MIT",
+  "keywords": [
+    "browser",
+    "headless-browser",
+    "lightpanda",
+    "patchright",
+    "gemini",
+    "notebooklm",
+    "deep-research",
+    "web-scraping",
+    "ai-reliability-engineering"
+  ]
+}
